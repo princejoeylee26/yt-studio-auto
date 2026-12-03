@@ -33,18 +33,26 @@ Read this file first in any session (Antigravity, Hermes Agent, Claude Code, or 
    ```
    - **Secret protection:** `.agents/hooks.json` (`guard-env-secrets`) blocks Antigravity from reading or printing `.env` values while allowing scripts to load `.env` at runtime; `.githooks/pre-commit` blocks committing `.env` or API keys.
 3. **Required environment variables:** Fill only what the active phase needs (see `.env.example`).
-   - Phase 1 (Mac): `ELEVENLABS_API_KEY`, `ZERNIO_API_KEY`, `ZERNIO_YOUTUBE_ACCOUNT_ID`
+   - Phase 1 (Mac): `ELEVENLABS_API_KEY`, `ZERNIO_API_KEY`, `ZERNIO_YOUTUBE_ACCOUNT_ID`, `ZERNIO_FACEBOOK_ACCOUNT_ID` (2 free Zernio slots = $0/mo)
    - Phase 2 (VPS): add `MINIMAX_API_KEY`, `FAL_KEY` (or `REPLICATE_API_TOKEN`), `TELEGRAM_BOT_TOKEN`
-4. **Install skills (optional on new laptop):**
+4. **Weekly Zernio analytics schedule (repo-only reminder — do NOT install host cron automatically):**
+   - Spec & prompt live in `schedules/weekly-zernio-learn.md` (`0 9 * * 1`, Mondays 09:00: run `python3 scripts/zernio_learn.py --days 30` and update `.agents/skills/yt-studio/learnings.md`).
+   - Any session on a new laptop or OVH VPS reads this reminder here; only activate a live cron/scheduler when explicitly requested.
+5. **Install skills (optional on new laptop):**
    - `gstack`: install via gstack checkout (`./setup --host agy`) for `/gstack-office-hours`, `/gstack-review`, `/gstack-ship`.
    - `video-use`: reference skill at `~/.gemini/config/skills/video-use/SKILL.md` (used for FFmpeg QA/loudness/subtitle conventions).
-5. **Phase 2 OVH VPS guardrails (8 GB RAM / 75 GB NVMe):**
+6. **Phase 2 OVH VPS guardrails (8 GB RAM / 75 GB NVMe):**
    - Never run >1 FFmpeg job concurrently (`-threads 2`, `nice -n 15`).
    - Delete temp PNGs and rendered `.mp4` automatically after Zernio confirms upload; keep only scripts, prompts, thumbnails, and analytics JSON.
 
 ## 4. Repo Layout Convention
 - `AGENTS.md` — this portable operating manual & decision ledger
+- `.agents/skills/yt-studio/` — self-improving Channel #1 production skill (`SKILL.md` + rolling `learnings.md`)
+- `.agents/hooks/` — `guard-env.py` secret-protection hook (never exposes `.env`)
+- `scripts/` — `build_video.py` (ElevenLabs Flash v2.5 + FFmpeg Ken Burns/xfade/ASS) and `zernio_learn.py` (cross-platform analytics learner)
+- `schedules/` — repo-only schedule reminder (`weekly-zernio-learn.md`; no host cron installed automatically)
+- `analytics/` — Zernio weekly snapshots (`snapshots/*.json`) and latest cross-platform report (`latest-report.md`)
 - `docs/memos/` — discovery memos and profitability analyses (not design specs)
 - `docs/designs/` — approved build specs once Phase 2 starts
 - `profiles/` — per-channel configs (`profiles/<slug>/config.yaml`, Phase 2+)
-- `episodes/` — lightweight versioned scripts, edit diffs, prompts, and analytics logs (git-ignored heavy `.mp4`/`.wav` renders)
+- `episodes/` — lightweight versioned scripts, edit diffs, prompts, and manifests (git-ignored heavy `.mp4`/`.wav`/`.mp3` renders)

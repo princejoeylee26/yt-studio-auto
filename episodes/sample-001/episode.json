@@ -1,0 +1,35 @@
+{
+  "id": "sample-001",
+  "title": "Why Your Brain Refuses to Sleep at Midnight",
+  "voice_id": "MFZUKuGQUsGJPQjTS4wC",
+  "model_id": "eleven_flash_v2_5",
+  "lead_in_sec": 0.5,
+  "gap_sec": 0.55,
+  "tail_sec": 1.4,
+  "scenes": [
+    {
+      "id": "01",
+      "image": "scenes/scene_01.png",
+      "motion": "zoom_in",
+      "text": "It is past midnight. You told yourself you would sleep an hour ago, yet your thumb keeps pulling the glass downward, hunting for one more spark of relief."
+    },
+    {
+      "id": "02",
+      "image": "scenes/scene_02.png",
+      "motion": "pan_right",
+      "text": "An old watchmaker once told his apprentice: a tired mind does not crave rest. It craves motion, because stillness feels like standing alone in a dark room with every unfinished task."
+    },
+    {
+      "id": "03",
+      "image": "scenes/scene_03.png",
+      "motion": "zoom_out",
+      "text": "Psychologists call this the Zeigarnik effect. Unclosed loops keep your nervous system on guard, so your brain trades deep sleep for cheap, predictable distraction."
+    },
+    {
+      "id": "04",
+      "image": "scenes/scene_04.png",
+      "motion": "pan_left",
+      "text": "Try this for two minutes tonight. Write tomorrow's first small task on a single slip of paper, set your phone across the room, and let the night finally close."
+    }
+  ]
+}

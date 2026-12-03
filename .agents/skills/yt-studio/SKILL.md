@@ -1,0 +1,55 @@
+---
+name: yt-studio
+description: >-
+  End-to-end production and self-improving learning workflow for Channel #1
+  (midnight calm parable + behavioral psychology + 2-minute challenge videos for
+  YouTube Long-Form and Facebook Page cross-posting). Always load before drafting
+  an episode, generating scenes, rendering video, or analyzing Zernio performance.
+---
+
+# YT Studio — Self-Improving Production Skill
+
+Read `.agents/skills/yt-studio/learnings.md` **before** writing any new title, thumbnail, or script so recent audience data directly shapes the next episode.
+
+## 1. Locked Channel #1 Identity
+- **Viewer:** Burned-out 25–40 tech/desk workers scrolling past midnight who want a calm, practical reset.
+- **Format:** 15–20 min English narrated essay (~2,300–2,800 words @ ~155 WPM).
+- **Platforms (Zernio Free = 2 connected accounts = $0/mo):**
+  1. **YouTube Long-Form** (primary; `2026-12-17` gate: >=1 of 5 videos >4% CTR and >35% AVD, or 5+ unprompted 2-minute challenge comments).
+  2. **Facebook Page** (secondary; cross-post the exact 16:9 file or 3–4 min chapter cut for $3–$6 RPM upside with zero extra scripting).
+- **Voice:** ElevenLabs `Warm, Grounded Storyteller` (`MFZUKuGQUsGJPQjTS4wC`, calm American narrative) on **`eleven_flash_v2_5`** (0.5 credit/char; NEVER Multilingual v2 unless explicitly requested).
+- **Visual Style Anchor:** Warm vintage sepia ink-wash illustration on aged cream parchment, fine dark-brown ink linework, muted amber highlights, 16:9 full-bleed, zero text/letters/watermarks/borders. Always anchor Scenes 2..N to Scene 1.
+- **Thumbnail Spec:** High-contrast sepia ink-wash focal subject + burnt-orange/cream 3–4 word serif headline readable at phone size.
+
+## 2. High-Retention 5-Part Open-Loop Script Blueprint
+Viewers leave when a question feels prematurely answered. Never summarize early.
+
+1. **Hard Hook (0:00–0:15, ~40 words):** Drop straight into a visceral midnight scene or contrarian truth matching thumbnail + title. Zero "welcome back."
+2. **Retention Bridge (0:15–0:45, ~75 words):** Validate the click and plant 1 master open loop (name the hidden trap; tease the 2-minute reset at the end without spoiling it).
+3. **4–5 Micro-Loop Chapters (0:45–14:00, ~450 words each):** Cycle **Parable -> Modern Desk-Worker Mirror -> Real Behavioral Psychology** (Zeigarnik Effect, Attention Residue, Revenge Bedtime Procrastination, Default Mode Network, Cognitive Friction). Open Chapter N+1's tension before closing Chapter N.
+4. **Pattern Interrupts (every 60–90s):** Mark `[PAUSE 1.5s]` or `[SCENE SHIFT]` before sharp lines; shift from macro study to a tiny sensory detail; pose 1 direct question.
+5. **2-Minute Challenge + Close (final 90s):** Close every open loop, give one doable tonight action (triggers comments/saves), end calmly without begging for likes.
+
+## 3. Production & QA Procedure
+1. **Draft + Human Authorship Proof (YPP Inauthentic Content Compliance):**
+   - Save `episodes/<id>/script_v1_draft.md`, then have the human do a 10-minute voice/phrasing edit pass into `episodes/<id>/script.md` (git diff proves real human authorship).
+   - Never make YMYL medical, legal, or financial authority claims.
+2. **Generate Visuals:**
+   - Generate Scene 1 first via `image-generator` (Phase 1) or FLUX (Phase 2).
+   - Generate Scenes 2..N in parallel anchored to Scene 1; inspect every frame for unwanted text or borders before rendering.
+3. **Render via `scripts/build_video.py`:**
+   - Enforces cached TTS per scene (0 extra credits on re-render), alternating 4 Ken Burns motions, `0.4s` batched cross-dissolves (RAM-safe for OVH VPS), 30ms audio boundary fades, `-16 LUFS` loudness normalization, royalty-free ambient music bed (`--music` or `"music"` in `episode.json`), dangling-word caption guard, and ASS subtitles burned **LAST**.
+4. **Self-Eval (Mandatory Before Publishing):**
+   - Verify stream specs via `ffprobe`.
+   - Measure audio via `ffmpeg -i <final.mp4> -af ebur128=peak=true -f null -` (target `-14` to `-16.5 LUFS`, True Peak `<= -1.0 dBFS`).
+   - Extract and inspect 4–6 rendered frames (start, cut boundary, midpoints, end) for subtitle legibility and visual continuity.
+
+## 4. Weekly Self-Improvement Loop (Zernio -> Learnings)
+Every Monday at 09:00 (defined in `schedules/weekly-zernio-learn.md`), run:
+```bash
+python3 scripts/zernio_learn.py
+```
+Then review `analytics/latest-report.md` and update `.agents/skills/yt-studio/learnings.md` with concrete rules:
+- **Keep doing:** Hook patterns, thumbnail wordings, chapter lengths, and topics in the top quartile of CTR, AVD, and comment rate across YouTube and Facebook.
+- **Stop doing:** Topics, intros, or pacing choices where retention drops >40% in the first 30 seconds or CTR sits <3%.
+- **Next experiment:** Exactly 1 controlled variable to test in the next episode (e.g., hook style, thumbnail contrast, or 3-min Facebook chapter cut vs full 16:9 cross-post).
