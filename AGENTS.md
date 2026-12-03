@@ -25,11 +25,13 @@ Read this file first in any session (Antigravity, Hermes Agent, Claude Code, or 
 1. **Install system prerequisites:**
    - **macOS:** `brew install ffmpeg git` and `curl -LsSf https://astral.sh/uv/install.sh | sh`
    - **Ubuntu (OVH VPS):** `sudo apt update && sudo apt install -y ffmpeg git curl python3` and `curl -LsSf https://astral.sh/uv/install.sh | sh`
-2. **Clone repo & create secrets file (never commit `.env`):**
+2. **Clone repo, enable secret-guard hooks, & create secrets file (never commit `.env`):**
    ```bash
+   git config --local core.hooksPath .githooks
    cp .env.example .env
    chmod 600 .env
    ```
+   - **Secret protection:** `.agents/hooks.json` (`guard-env-secrets`) blocks Antigravity from reading or printing `.env` values while allowing scripts to load `.env` at runtime; `.githooks/pre-commit` blocks committing `.env` or API keys.
 3. **Required environment variables:** Fill only what the active phase needs (see `.env.example`).
    - Phase 1 (Mac): `ELEVENLABS_API_KEY`, `ZERNIO_API_KEY`, `ZERNIO_YOUTUBE_ACCOUNT_ID`
    - Phase 2 (VPS): add `MINIMAX_API_KEY`, `FAL_KEY` (or `REPLICATE_API_TOKEN`), `TELEGRAM_BOT_TOKEN`
