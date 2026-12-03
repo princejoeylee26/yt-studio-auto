@@ -1,0 +1,48 @@
+# Project Operating Manual (Portable Laptop <-> OVH VPS)
+
+Read this file first in any session (Antigravity, Hermes Agent, Claude Code, or Codex).
+
+## 1. Current Plan & Decisions
+- **Approved Memo & Cost Analysis:** [docs/memos/youtube-automation-overview.md](docs/memos/youtube-automation-overview.md)
+- **Active Decision (2026-12-03):** Run a **$0 incremental-spend 5-video local pilot** on Mac first (Channel #1: burned-out 25-40 tech/desk workers scrolling at midnight; 15-20 min narrative parable + behavioral psychology + 2-minute challenge).
+- **KILL / CONTINUE Gate (2026-12-17):** At least 1 of 5 videos hits **>4% CTR and >35% AVD** (or **5+ unprompted 2-minute challenge comments**). Only after passing do we provision the OVH VPS and Hermes automation.
+- **Ruled Out Permanently:** Full AI video (MiniMax Hailuo ~$96/video), MoneyPrinterTurbo stock-clip loops (YouTube Inauthentic Content rejection risk), Kids/COPPA niche, monthly image subscriptions (Midjourney/Leonardo).
+- **Deferred to Phase 2 (Post-Gate):** OVHcloud VPS-2 Singapore ($10/mo, 4 vCPU, 8 GB RAM, 75 GB NVMe), Nous Hermes Agent (Telegram gateway), MiniMax M3/Speech Turbo, pay-as-you-go FLUX.1 Dev/Schnell, multi-profile `profiles/<slug>.yaml`, and optional self-hosted n8n.
+
+## 2. Skills & Tools Inventory
+| Phase | Role | Tool / Skill | Notes |
+| :--- | :--- | :--- | :--- |
+| **Phase 1 (Mac)** | Scripts & orchestration | Antigravity | Interactive local producer ($0 extra). |
+| **Phase 1 (Mac)** | Illustrations & thumbnail | Antigravity `image-generator` | ~25-35 static sepia ink-wash scenes/video anchored to Scene #1 style reference. |
+| **Phase 1 & 2** | Narration (TTS) | ElevenLabs (existing plan) | **Always call Flash/Turbo API (0.5 credit/char)**, not Multilingual v2 (1 credit/char). |
+| **Phase 1 & 2** | Upload, analytics, comments | Zernio API | First 2 connected accounts are **$0/mo** (includes thumbnails, AI disclosure flag, retention analytics, comments inbox). |
+| **Phase 1 & 2** | Video assembly & QA | Python + FFmpeg + `video-use` rules | Do NOT run `video-use`'s talking-head take cutter. Enforce its hard rules: subtitles LAST, 30ms audio fades, EBU R128 loudness check, visual boundary verification. |
+| **Phase 2 (VPS)** | Unattended agent + personal AI | Nous Hermes Agent (MIT) | `curl -fsSL https://hermes-agent.nousresearch.com/install.sh \| bash` + Telegram gateway. |
+| **Phase 2 (VPS)** | Unattended LLM / overflow TTS | MiniMax M3 / Speech Turbo | Pay-as-you-go API; Speech Turbo ~$60/1M chars. |
+| **Phase 2 (VPS)** | Unattended scene images | FLUX.1 Dev / Schnell (fal.ai or Replicate) | Pay-as-you-go ($0.003-$0.025/img). Zero monthly subscription. |
+
+## 3. Portable Machine Setup (macOS Laptop or Ubuntu 26.04 OVH VPS)
+1. **Install system prerequisites:**
+   - **macOS:** `brew install ffmpeg git` and `curl -LsSf https://astral.sh/uv/install.sh | sh`
+   - **Ubuntu (OVH VPS):** `sudo apt update && sudo apt install -y ffmpeg git curl python3` and `curl -LsSf https://astral.sh/uv/install.sh | sh`
+2. **Clone repo & create secrets file (never commit `.env`):**
+   ```bash
+   cp .env.example .env
+   chmod 600 .env
+   ```
+3. **Required environment variables:** Fill only what the active phase needs (see `.env.example`).
+   - Phase 1 (Mac): `ELEVENLABS_API_KEY`, `ZERNIO_API_KEY`, `ZERNIO_YOUTUBE_ACCOUNT_ID`
+   - Phase 2 (VPS): add `MINIMAX_API_KEY`, `FAL_KEY` (or `REPLICATE_API_TOKEN`), `TELEGRAM_BOT_TOKEN`
+4. **Install skills (optional on new laptop):**
+   - `gstack`: install via gstack checkout (`./setup --host agy`) for `/gstack-office-hours`, `/gstack-review`, `/gstack-ship`.
+   - `video-use`: reference skill at `~/.gemini/config/skills/video-use/SKILL.md` (used for FFmpeg QA/loudness/subtitle conventions).
+5. **Phase 2 OVH VPS guardrails (8 GB RAM / 75 GB NVMe):**
+   - Never run >1 FFmpeg job concurrently (`-threads 2`, `nice -n 15`).
+   - Delete temp PNGs and rendered `.mp4` automatically after Zernio confirms upload; keep only scripts, prompts, thumbnails, and analytics JSON.
+
+## 4. Repo Layout Convention
+- `AGENTS.md` — this portable operating manual & decision ledger
+- `docs/memos/` — discovery memos and profitability analyses (not design specs)
+- `docs/designs/` — approved build specs once Phase 2 starts
+- `profiles/` — per-channel configs (`profiles/<slug>/config.yaml`, Phase 2+)
+- `episodes/` — lightweight versioned scripts, edit diffs, prompts, and analytics logs (git-ignored heavy `.mp4`/`.wav` renders)
