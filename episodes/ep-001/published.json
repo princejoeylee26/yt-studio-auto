@@ -1,0 +1,116 @@
+{
+  "post": {
+    "_id": "6b118a268beebddc2ba4612c",
+    "userId": {
+      "id": "6b114691603e650864cba8b0",
+      "name": "The Midnight Ledger",
+      "image": "https://lh3.googleusercontent.com/a/ACg8ocIfSesFx6JN0MIM6XSYUYv7ad6WKISc2zLhgKU-LZFPsGfSDLs=s96-c"
+    },
+    "workspaceId": "6b114691603e650864cba8b2",
+    "title": "",
+    "content": "It is 1:14 AM. Your eyes burn, tomorrow's meeting is seven hours away, and yet your thumb refuses to lock the screen.\n\nThis is not a willpower failure. In this quiet 10-minute essay, we unpack the two psychological traps that keep overworked minds awake past midnight—and the simple 2-minute paper ritual that closes the mental loop tonight.\n\nWhat you'll take away tonight:\n• Why your brain treats sleep as a loss of freedom (Revenge Bedtime Procrastination — Floor Kroese, 2014)\n• Why silence feels loud the second you put your phone down (The Zeigarnik Effect — Vienna, 1927)\n• Why participants chose electric shocks over 15 minutes alone with their thoughts (Timothy Wilson, UVA)\n• The mental loophole that lets your nervous system power down without finishing everything (Masicampo & Baumeister)\n\nTonight's 2-Minute Paper Reset Challenge:\n1. Write tomorrow's SINGLE first physical step on real paper (not a notes app).\n2. Charge your phone across the room and claim 15 guilt-free minutes of real offline quiet before bed.\n3. Turn off the lamp—when an unfinished thought knocks, tell yourself: \"It is already on the paper.\"\n\nTry it tonight and comment \"Paper closed\" below—or share what time you usually catch yourself still scrolling.\n\nChapters:\n00:00 Midnight Hook\n00:48 The Night Watchman's Parable\n02:39 Revenge Bedtime Procrastination\n04:20 The Vienna Cafe & Unclosed Loops\n06:40 The Closure Loophole\n08:08 The 2-Minute Paper Reset\n\n---\nAbout The Midnight Ledger:\nCalm parables, real behavioral psychology, and practical 2-minute resets for overworked minds scrolling past midnight.\nDisclosure: Original script written and edited by a human creator; sepia illustrations and calm narration created with AI-assisted tools. Educational reflections only—not medical or clinical therapy advice.\n\n#RevengeBedtimeProcrastination #StopScrollingAtNight #ZeigarnikEffect #BehavioralPsychology #BurnoutRecovery #MidnightThoughts #SleepPsychology #TheMidnightLedger",
+    "mediaItems": [
+      {
+        "_id": "6b118a388beebddc2ba46142",
+        "url": "https://media.zernio.com/media/1796311113707_384cb729c317a4ed_ep-001_final.mp4",
+        "type": "video",
+        "thumbnail": "https://media.zernio.com/media/1796311108617_e3fdc11bfaf1cb1d_thumbnail.png"
+      }
+    ],
+    "scheduledFor": "2026-12-03T15:26:30.930Z",
+    "timezone": "UTC",
+    "status": "publishing",
+    "tags": [
+      "revenge bedtime procrastination",
+      "why you scroll until 2 am",
+      "stop scrolling at night",
+      "zeigarnik effect explained",
+      "midnight overthinking",
+      "burnout recovery for tech workers",
+      "behavioral psychology stories",
+      "calm evening video essay",
+      "sleep psychology",
+      "how to shut off your brain at night",
+      "attention residue",
+      "2 minute habit",
+      "stoic parable",
+      "the midnight ledger"
+    ],
+    "hashtags": [],
+    "mentions": [],
+    "visibility": "public",
+    "crosspostingEnabled": true,
+    "metadata": {
+      "usageCounted": true
+    },
+    "publishingClaimedAt": "2026-12-03T15:26:48.612Z",
+    "recycling": {
+      "enabled": false,
+      "gapFreq": "month",
+      "recycleCount": 0,
+      "contentVariations": [],
+      "contentVariationIndex": 0
+    },
+    "lastEnqueuedAt": "2026-12-03T15:27:35.789Z",
+    "createdAt": "2026-12-03T15:26:48.518Z",
+    "updatedAt": "2026-12-03T15:27:54.620Z",
+    "platforms": [
+      {
+        "_id": "6b118a388beebddc2ba4613e",
+        "platform": "youtube",
+        "accountId": {
+          "_id": "6b1146aa51e035115962d94c",
+          "platform": "youtube",
+          "username": "themidnightledger-26",
+          "displayName": "The Midnight Ledger",
+          "profilePicture": "https://yt3.ggpht.com/y6DWRV0pP6uvPayRCkl7Lr8HeF090XAdFrB6_HYrtn0VCG0-ynTFvu9VhT3i4hPrjGhK_m0bIA=s88-c-k-c0x00ffffff-no-rj",
+          "isActive": true,
+          "profileId": "6b114691603e650864cba8b4"
+        },
+        "profileId": "6b114691603e650864cba8b4",
+        "customMedia": [],
+        "scheduledFor": "2026-12-03T15:26:30.930Z",
+        "platformSpecificData": {
+          "title": "Why You Scroll Until 2 AM Even When You're Exhausted",
+          "visibility": "public",
+          "madeForKids": false,
+          "firstComment": "Honest check-in: what time do you usually catch yourself still scrolling even when you're exhausted? And if you try the 2-minute paper reset tonight, drop \"Paper closed\" below—I read every single comment.",
+          "containsSyntheticMedia": true,
+          "youtubeUploadSessionId": "6b118a6f1520f7300fa6e237"
+        },
+        "status": "published",
+        "publishedAt": "2026-12-03T15:27:54.618Z",
+        "platformPostId": "KbCmQJNmG-s",
+        "platformPostUrl": "https://www.youtube.com/watch?v=KbCmQJNmG-s",
+        "publishAttempts": 1,
+        "contentHash": "2df251c77c2ac93747fff2d83e8a2140"
+      },
+      {
+        "_id": "6b118a388beebddc2ba4613f",
+        "platform": "facebook",
+        "accountId": {
+          "_id": "6b11471351e035115962d97a",
+          "platform": "facebook",
+          "username": "TheMidnightLedger",
+          "displayName": "The Midnight Ledger",
+          "profilePicture": "https://scontent-bru2-1.xx.fbcdn.net/v/t39.30808-1/935783226_29666977639593746_2711245921371816133_n.jpg?stp=cp0_dst-jpg_s50x50_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_eui2=AeGEOJD2VbvvDRYv3AzH7w5hlEwu36uvPDiUTC7fq688OMvM57NKeWkkvZ_c7VpRxw9D2GlSL82P7aCbcX3fNRJC&_nc_ohc=Z-5zXUs2xq8Q7kNvwHoY6qq&_nc_oc=Adp1xy7lJn2MilN1ZCgpXrLjPQ74gx_Fje5q0E2ugxg4geE4LwKJ7ANTPMaLtXtI9Ys&_nc_zt=24&_nc_ht=scontent-bru2-1.xx&edm=AJdBtusEAAAA&_nc_gid=WXDuYpDCbJYeAr0FHanLcg&_nc_tpa=Q5bMBQK6uBIX925AsbrwQ8srQaILkDVrrBEhBRiVwxo2DTgBKqrO7jaES9kQdrKBsHnDzKS7iZPrRvsn&oh=00_AQWCiHGh8eVJcOFkeCL_lm6_Wa-3M_3rthC7XwkO2Mh7RA&oe=6B1740BF",
+          "isActive": true,
+          "profileId": "6b114691603e650864cba8b4"
+        },
+        "profileId": "6b114691603e650864cba8b4",
+        "customContent": "It’s 1:14 AM. You’re exhausted. Tomorrow comes early. Yet your thumb keeps scrolling anyway.\n\nBehavioral psychologists discovered this isn’t laziness or weak willpower—it’s two hidden brain loops colliding at night:\n\n1️⃣ Revenge Bedtime Procrastination — when your whole day belongs to meetings, deadlines, and other people’s priorities, going to sleep feels like giving up the only two hours that actually belong to you.\n2️⃣ The Zeigarnik Effect — your brain holds every unfinished task in active tension. The second the room goes quiet, every unclosed loop rushes forward—so your thumb reaches back for the screen as anesthesia.\n\nWatch to the end for the Watchmaker’s 2-Minute Paper Reset (backed by Masicampo & Baumeister’s closure study) you can try before turning off the lamp tonight.\n\nIf you try it tonight, comment \"Paper closed\" below—or tell us what time you usually catch yourself still awake. 🕯️\n\n#BehavioralPsychology #RevengeBedtimeProcrastination #BurnoutRecovery #OverthinkingAtNight #StopScrolling #MentalRest #SleepHabits #TheMidnightLedger",
+        "customMedia": [],
+        "scheduledFor": "2026-12-03T15:26:30.930Z",
+        "platformSpecificData": {
+          "firstComment": "Honest question: what time do you usually catch yourself still scrolling when you know you should be asleep? 👇\n\nFull weekly calm essays also on YouTube: https://www.youtube.com/@TheMidnightLedger-26"
+        },
+        "status": "published",
+        "publishedAt": "2026-12-03T15:27:18.065Z",
+        "platformPostId": "1078273158569908",
+        "platformPostUrl": "https://www.facebook.com/watch/?v=1078273158569908",
+        "publishAttempts": 1,
+        "contentHash": "5729abf08bf0232e15ce1e7339a68c37"
+      }
+    ]
+  }
+}
