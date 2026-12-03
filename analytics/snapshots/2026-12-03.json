@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-03",
+  "window_days": 30,
+  "accounts_count": 2,
+  "posts": [
+    {
+      "id": "1454911884382261_1477535227137751",
+      "platform": "facebook",
+      "title": "Untitled",
+      "published_at": "2026-12-03T10:18:27.000Z",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "ctr": 0.0,
+      "avd": 0.0,
+      "engagement_score": 0.0
+    },
+    {
+      "id": "1454911884382261_122101225251567855",
+      "platform": "facebook",
+      "title": "Untitled",
+      "published_at": "2026-12-03T10:17:26.000Z",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "ctr": 0.0,
+      "avd": 0.0,
+      "engagement_score": 0.0
+    }
+  ],
+  "analysis": {
+    "total_posts": 2,
+    "platforms": {
+      "facebook": {
+        "posts": 2,
+        "total_views": 4,
+        "avg_views": 2.0,
+        "total_comments": 0,
+        "avg_engagement_score": 0.0
+      }
+    },
+    "winners": [
+      {
+        "id": "1454911884382261_1477535227137751",
+        "platform": "facebook",
+        "title": "Untitled",
+        "published_at": "2026-12-03T10:18:27.000Z",
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "ctr": 0.0,
+        "avd": 0.0,
+        "engagement_score": 0.0
+      },
+      {
+        "id": "1454911884382261_122101225251567855",
+        "platform": "facebook",
+        "title": "Untitled",
+        "published_at": "2026-12-03T10:17:26.000Z",
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "ctr": 0.0,
+        "avd": 0.0,
+        "engagement_score": 0.0
+      }
+    ],
+    "underperformers": [],
+    "youtube_gate_hits": []
+  },
+  "platform_insights": {
+    "facebook_page": {
+      "success": true,
+      "accountId": "6b11471351e035115962d97a",
+      "platform": "facebook",
+      "dateRange": {
+        "since": "2026-11-03",
+        "until": "2026-12-03"
+      },
+      "metricType": "total_value",
+      "metrics": {
+        "page_media_view": {
+          "total": 4
+        },
+        "page_post_engagements": {
+          "total": 0
+        },
+        "page_follows": {
+          "total": 0
+        },
+        "followers_gained": {
+          "total": 0
+        },
+        "followers_lost": {
+          "total": 0
+        }
+      },
+      "dataDelay": "Meta page insights may be delayed up to 24 hours. Metrics reflect the current (post-November 2025) Graph API names. Monetization earnings are approximate and Meta restates them after the fact."
+    }
+  },
+  "notes": []
+}

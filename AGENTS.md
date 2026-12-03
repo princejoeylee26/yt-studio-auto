@@ -4,7 +4,14 @@ Read this file first in any session (Antigravity, Hermes Agent, Claude Code, or 
 
 ## 1. Current Plan & Decisions
 - **Approved Memo & Cost Analysis:** [docs/memos/youtube-automation-overview.md](docs/memos/youtube-automation-overview.md)
-- **Active Decision (2026-12-03):** Run a **$0 incremental-spend 5-video local pilot** on Mac first (Channel #1: burned-out 25-40 tech/desk workers scrolling at midnight; 15-20 min narrative parable + behavioral psychology + 2-minute challenge).
+- **Active Decision (2026-12-03):** Run a **$0 incremental-spend 5-video local pilot** on Mac first (Channel #1: **The Midnight Ledger** — burned-out 25-40 tech/desk workers scrolling at midnight; 15-20 min narrative parable + behavioral psychology + 2-minute challenge).
+- **Channel #1 Live Identity (Connected in Zernio Free — 2/2 slots = $0/mo):**
+  - **Brand Name:** The Midnight Ledger (`brand/logo.png`, `brand/youtube_banner.png`, `brand/facebook_cover.png`)
+  - **YouTube:** `@TheMidnightLedger-26` (Zernio account ID: `6b1146aa51e035115962d94c`)
+  - **Facebook Page:** `@TheMidnightLedger` (Zernio account ID: `6b11471351e035115962d97a`)
+  - **Channel Email:** `themidnightledger26@gmail.com`
+  - **Zernio Profile:** `Default` (`6b114691603e650864cba8b4`)
+  - **Multi-Platform Video Format Rule:** Render and upload **ONE `16:9` (`1920x1080`, 24fps, H.264/AAC) `.mp4`** to BOTH YouTube Long-Form and Facebook Page (native horizontal long-form video). Do NOT render separate aspect ratios during the 5-video pilot; optional `9:16` teaser Shorts/Reels wait until post-gate.
 - **KILL / CONTINUE Gate (2026-12-17):** At least 1 of 5 videos hits **>4% CTR and >35% AVD** (or **5+ unprompted 2-minute challenge comments**). Only after passing do we provision the OVH VPS and Hermes automation.
 - **Ruled Out Permanently:** Full AI video (MiniMax Hailuo ~$96/video), MoneyPrinterTurbo stock-clip loops (YouTube Inauthentic Content rejection risk), Kids/COPPA niche, monthly image subscriptions (Midjourney/Leonardo).
 - **Deferred to Phase 2 (Post-Gate):** OVHcloud VPS-2 Singapore ($10/mo, 4 vCPU, 8 GB RAM, 75 GB NVMe), Nous Hermes Agent (Telegram gateway), MiniMax M3/Speech Turbo, pay-as-you-go FLUX.1 Dev/Schnell, multi-profile `profiles/<slug>.yaml`, and optional self-hosted n8n.
@@ -52,6 +59,8 @@ Read this file first in any session (Antigravity, Hermes Agent, Claude Code, or 
 - `scripts/` — `build_video.py` (ElevenLabs Flash v2.5 + FFmpeg Ken Burns/xfade/ASS) and `zernio_learn.py` (cross-platform analytics learner)
 - `schedules/` — repo-only schedule reminder (`weekly-zernio-learn.md`; no host cron installed automatically)
 - `analytics/` — Zernio weekly snapshots (`snapshots/*.json`) and latest cross-platform report (`latest-report.md`)
+- `brand/` — ready-to-upload logo (`logo.png`), YouTube banner (`youtube_banner.png`), Facebook cover (`facebook_cover.png`), and text-free background (`banner_bg.png`)
+- `docs/brand-and-channel-setup.md` — live YouTube + Facebook Page identity, copy-paste metadata, and Zernio setup guide
 - `docs/memos/` — discovery memos and profitability analyses (not design specs)
 - `docs/designs/` — approved build specs once Phase 2 starts
 - `profiles/` — per-channel configs (`profiles/<slug>/config.yaml`, Phase 2+)

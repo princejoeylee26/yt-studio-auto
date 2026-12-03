@@ -65,30 +65,42 @@ def _extract_list(payload: dict | list | str, *keys: str) -> list[dict]:
     return []
 
 
-def normalize_post(raw: dict) -> dict:
-    """Normalize Zernio cross-platform post metrics into one comparable dict."""
-    metrics = raw.get("analytics") or raw.get("metrics") or raw.get("stats") or raw
-    views = int(metrics.get("views") or metrics.get("impressions") or metrics.get("reach") or 0)
-    likes = int(metrics.get("likes") or metrics.get("reactions") or 0)
-    comments = int(metrics.get("comments") or 0)
-    shares = int(metrics.get("shares") or 0)
-    ctr = float(metrics.get("ctr") or metrics.get("clickThroughRate") or 0.0)
-    avd = float(metrics.get("averageViewPercentage") or metrics.get("avd") or 0.0)
-    eng_rate = round(((likes + comments * 3 + shares * 4) / views) * 100.0, 2) if views > 0 else 0.0
-    title = (raw.get("title") or raw.get("content") or raw.get("caption") or "Untitled").strip().splitlines()[0][:80]
-    return {
-        "id": str(raw.get("id") or raw.get("_id") or raw.get("postId") or ""),
-        "platform": str(raw.get("platform") or raw.get("network") or "unknown").lower(),
-        "title": title,
-        "published_at": str(raw.get("publishedAt") or raw.get("createdAt") or ""),
-        "views": views,
-        "likes": likes,
-        "comments": comments,
-        "shares": shares,
-        "ctr": ctr,
-        "avd": avd,
-        "engagement_score": eng_rate,
-    }
+def normalize_post(raw: dict) -> list[dict]:
+    """Normalize a Zernio post (expanding per-platform entries when cross-posted) into comparable rows."""
+    base_title = (raw.get("title") or raw.get("content") or raw.get("caption") or "Untitled").strip()
+    base_title = (base_title.splitlines()[0] if base_title else "Untitled")[:80]
+    pub = str(raw.get("publishedAt") or raw.get("createdAt") or "")
+    post_id = str(raw.get("_id") or raw.get("id") or raw.get("postId") or "")
+
+    entries = raw.get("platforms") if isinstance(raw.get("platforms"), list) and raw.get("platforms") else [raw]
+    rows: list[dict] = []
+    for entry in entries:
+        metrics = entry.get("analytics") or raw.get("analytics") or entry.get("metrics") or entry.get("stats") or entry
+        views = int(metrics.get("views") or metrics.get("totalViews") or metrics.get("impressions") or metrics.get("reach") or 0)
+        likes = int(metrics.get("likes") or metrics.get("totalLikes") or metrics.get("reactions") or 0)
+        comments = int(metrics.get("comments") or metrics.get("totalComments") or 0)
+        shares = int(metrics.get("shares") or metrics.get("reposts") or 0)
+        ctr = float(metrics.get("ctr") or metrics.get("clickThroughRate") or 0.0)
+        avd = float(metrics.get("averageViewPercentage") or metrics.get("completionRate") or metrics.get("avd") or 0.0)
+        eng_rate = (
+            float(metrics.get("engagementRate"))
+            if metrics.get("engagementRate")
+            else (round(((likes + comments * 3 + shares * 4) / views) * 100.0, 2) if views > 0 else 0.0)
+        )
+        rows.append({
+            "id": str(entry.get("platformPostId") or post_id),
+            "platform": str(entry.get("platform") or raw.get("platform") or raw.get("network") or "unknown").lower(),
+            "title": base_title,
+            "published_at": pub,
+            "views": views,
+            "likes": likes,
+            "comments": comments,
+            "shares": shares,
+            "ctr": ctr,
+            "avd": avd,
+            "engagement_score": round(eng_rate, 2),
+        })
+    return rows
 
 
 def analyze_posts(posts: list[dict]) -> dict:
@@ -235,28 +247,24 @@ def run_sync(days: int = 30) -> int:
     if acc_code != 200:
         notes.append(f"GET /accounts returned HTTP {acc_code}")
 
-    posts_code, posts_data = zernio_get(api_key, "/analytics/posts", {"fromDate": from_date, "toDate": to_date})
-    if posts_code != 200:
-        # Fallback if workspace uses /metrics/posts
-        posts_code, posts_data = zernio_get(api_key, "/metrics/posts", {"fromDate": from_date, "toDate": to_date})
+    posts_code, posts_data = zernio_get(api_key, "/analytics", {"fromDate": from_date, "toDate": to_date})
     raw_posts = _extract_list(posts_data, "posts", "data", "items") if posts_code == 200 else []
     if posts_code != 200:
-        notes.append(f"GET /analytics/posts returned HTTP {posts_code}")
+        notes.append(f"GET /analytics returned HTTP {posts_code}")
 
-    # Optional platform-level insight snapshots (YouTube + Facebook)
+    # Optional platform-level insight snapshots using connected accountIds
     platform_insights: dict[str, dict | list | str] = {}
-    for name, ep in [
-        ("youtube_channel", "/analytics/youtube/channel-insights"),
-        ("youtube_daily_views", "/analytics/youtube/daily-views"),
-        ("facebook_page", "/analytics/facebook/page-insights"),
-    ]:
-        code, data = zernio_get(api_key, ep, {"fromDate": from_date, "toDate": to_date})
-        if code == 200:
-            platform_insights[name] = data
-        else:
-            notes.append(f"{ep} unavailable (HTTP {code})")
+    for acc in accounts:
+        plat = str(acc.get("platform") or "").lower()
+        aid = str(acc.get("_id") or acc.get("id") or "")
+        if plat == "facebook" and aid:
+            code, data = zernio_get(api_key, "/analytics/facebook/page-insights", {"accountId": aid, "since": from_date, "until": to_date})
+            if code == 200:
+                platform_insights["facebook_page"] = data
+            else:
+                notes.append(f"/analytics/facebook/page-insights unavailable (HTTP {code})")
 
-    normalized = [normalize_post(p) for p in raw_posts]
+    normalized = [row for p in raw_posts for row in normalize_post(p)]
     analysis = analyze_posts(normalized)
 
     snapshot = {
@@ -279,24 +287,24 @@ def run_sync(days: int = 30) -> int:
 
 
 def self_test() -> None:
-    sample_posts = [
-        normalize_post({
-            "id": "1", "platform": "youtube", "title": "Why You Scroll Until 2 AM",
-            "analytics": {"views": 1800, "likes": 120, "comments": 14, "shares": 22, "ctr": 5.6, "avd": 42.1},
-        }),
-        normalize_post({
-            "id": "2", "platform": "facebook", "title": "Why You Scroll Until 2 AM",
-            "analytics": {"views": 3200, "reactions": 210, "comments": 35, "shares": 88},
-        }),
-        normalize_post({
-            "id": "3", "platform": "youtube", "title": "Generic Morning Routine",
+    raw_samples = [
+        {
+            "_id": "p1", "content": "Why You Scroll Until 2 AM",
+            "platforms": [
+                {"platform": "youtube", "platformPostId": "1", "analytics": {"views": 1800, "likes": 120, "comments": 14, "shares": 22, "ctr": 5.6, "averageViewPercentage": 42.1}},
+                {"platform": "facebook", "platformPostId": "2", "analytics": {"views": 3200, "likes": 210, "comments": 35, "shares": 88}},
+            ],
+        },
+        {
+            "_id": "3", "platform": "youtube", "title": "Generic Morning Routine",
             "analytics": {"views": 110, "likes": 4, "comments": 0, "ctr": 2.1, "avd": 18.0},
-        }),
-        normalize_post({
-            "id": "4", "platform": "tiktok", "title": "The 2-Minute Paper Trick",
+        },
+        {
+            "_id": "4", "platform": "tiktok", "title": "The 2-Minute Paper Trick",
             "analytics": {"views": 950, "likes": 70, "comments": 6, "shares": 12},
-        }),
+        },
     ]
+    sample_posts = [row for r in raw_samples for row in normalize_post(r)]
     res = analyze_posts(sample_posts)
     assert res["total_posts"] == 4
     assert set(res["platforms"].keys()) == {"facebook", "tiktok", "youtube"}

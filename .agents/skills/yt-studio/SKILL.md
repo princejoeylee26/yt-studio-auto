@@ -11,12 +11,13 @@ description: >-
 
 Read `.agents/skills/yt-studio/learnings.md` **before** writing any new title, thumbnail, or script so recent audience data directly shapes the next episode.
 
-## 1. Locked Channel #1 Identity
+## 1. Locked Channel #1 Identity (`The Midnight Ledger`)
+- **Brand & Live Channels (Connected in Zernio Free = 2/2 slots = $0/mo):**
+  - **Channel Email:** `themidnightledger26@gmail.com`
+  - **YouTube (Primary):** `@TheMidnightLedger-26` (Zernio ID `6b1146aa51e035115962d94c`; `2026-12-17` gate: >=1 of 5 videos >4% CTR and >35% AVD, or 5+ unprompted 2-minute challenge comments).
+  - **Facebook Page (Secondary):** `@TheMidnightLedger` (Zernio ID `6b11471351e035115962d97a`; cross-post for $3–$6 RPM upside with zero extra scripting).
 - **Viewer:** Burned-out 25–40 tech/desk workers scrolling past midnight who want a calm, practical reset.
-- **Format:** 15–20 min English narrated essay (~2,300–2,800 words @ ~155 WPM).
-- **Platforms (Zernio Free = 2 connected accounts = $0/mo):**
-  1. **YouTube Long-Form** (primary; `2026-12-17` gate: >=1 of 5 videos >4% CTR and >35% AVD, or 5+ unprompted 2-minute challenge comments).
-  2. **Facebook Page** (secondary; cross-post the exact 16:9 file or 3–4 min chapter cut for $3–$6 RPM upside with zero extra scripting).
+- **Format & Upload Rule:** **ONE single `16:9` (`1920x1080`, 24fps) `.mp4`** per 15–20 min episode (~2,300–2,800 words @ ~155 WPM), uploaded identically to BOTH YouTube Long-Form and Facebook Page via Zernio. Do NOT render separate `9:16` Shorts/Reels during the 5-video pilot.
 - **Voice:** ElevenLabs `Warm, Grounded Storyteller` (`MFZUKuGQUsGJPQjTS4wC`, calm American narrative) on **`eleven_flash_v2_5`** (0.5 credit/char; NEVER Multilingual v2 unless explicitly requested).
 - **Visual Style Anchor:** Warm vintage sepia ink-wash illustration on aged cream parchment, fine dark-brown ink linework, muted amber highlights, 16:9 full-bleed, zero text/letters/watermarks/borders. Always anchor Scenes 2..N to Scene 1.
 - **Thumbnail Spec:** High-contrast sepia ink-wash focal subject + burnt-orange/cream 3–4 word serif headline readable at phone size.

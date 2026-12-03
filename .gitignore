@@ -16,6 +16,7 @@
 episodes/*/renders/
 episodes/*/audio/
 episodes/*/frames/
+episodes/ep-*/scenes/
 
 # Tooling & OS
 .DS_Store

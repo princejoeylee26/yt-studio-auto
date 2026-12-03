@@ -10,3 +10,7 @@ Updated weekly from Zernio cross-platform analytics (`scripts/zernio_learn.py`) 
 
 ## Weekly Zernio Sync Log
 <!-- Automated entries appended below by scripts/zernio_learn.py and weekly agent reviews -->
+
+### 2026-12-03 (Zernio Auto-Sync — Connection Verified)
+- **Connected:** YouTube (`@TheMidnightLedger-26`) + Facebook Page (`@TheMidnightLedger`) verified live (`2/2` Zernio Free slots).
+- **Status:** Pre-Episode #1 baseline (2 Facebook page setup posts synced, 0 video episodes published yet). Publish Episode #1 to seed retention data.
