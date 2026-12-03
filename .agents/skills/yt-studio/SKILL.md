@@ -35,9 +35,10 @@ Viewers leave when a question feels prematurely answered. Never summarize early.
 1. **Draft + Human Authorship Proof (YPP Inauthentic Content Compliance):**
    - Save `episodes/<id>/script_v1_draft.md`, then have the human do a 10-minute voice/phrasing edit pass into `episodes/<id>/script.md` (git diff proves real human authorship).
    - Never make YMYL medical, legal, or financial authority claims.
-2. **Generate Visuals:**
-   - Generate Scene 1 first via `image-generator` (Phase 1) or FLUX (Phase 2).
-   - Generate Scenes 2..N in parallel anchored to Scene 1; inspect every frame for unwanted text or borders before rendering.
+2. **Generate Visuals (Free-First + Runware Fallback, Locked Format):**
+   - **Always check/use Antigravity's built-in `image-generator` ($0) first** before spending API credits, anchored to `episodes/sample-001/scenes/scene_01.png` (exact `16:9` full-bleed sepia ink-wash style, warm amber highlights, deep midnight shadows, darkened lower 18% for captions, zero text/borders).
+   - **Only when `image-generator` hits `HTTP 429` quota exhaustion**, run `python3 scripts/gen_scenes_runware.py episodes/<id>` for the remaining missing scenes (`--model dev` default `runware:101@1`, or `--model schnell` `runware:100@1`). The script enforces the exact same sepia ink-wash prompt prefix/suffix, `1344x768` widescreen PNG output (scaling cleanly to `1920x1080`), and skips scenes already on disk.
+   - Visually inspect generated scenes for style consistency and zero unwanted text or borders before rendering.
 3. **Render via `scripts/build_video.py`:**
    - Enforces cached TTS per scene (0 extra credits on re-render), alternating 4 Ken Burns motions, `0.4s` batched cross-dissolves (RAM-safe for OVH VPS), 30ms audio boundary fades, `-16 LUFS` loudness normalization, royalty-free ambient music bed (`--music` or `"music"` in `episode.json`), dangling-word caption guard, and ASS subtitles burned **LAST**.
 4. **Self-Eval (Mandatory Before Publishing):**

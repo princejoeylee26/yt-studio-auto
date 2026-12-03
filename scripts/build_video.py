@@ -228,27 +228,57 @@ def write_ass(cues: list[dict], out_path: Path) -> None:
 
 
 def generate_ambient_bed(duration_sec: float, out_wav: Path, sr: int = 44100) -> None:
-    """Fallback copyright-free warm D-minor drone when no external royalty-free music file is set."""
-    # shortcut: pure sine harmonic pad; pass episode.json "music" or --music for real piano/rain track.
-    n = int(math.ceil(duration_sec * sr))
-    freqs = [(73.42, 0.34), (110.0, 0.24), (146.83, 0.22), (220.0, 0.12), (261.63, 0.08)]
-    fade_in = int(min(2.0, duration_sec * 0.2) * sr)
-    fade_out = int(min(2.8, duration_sec * 0.25) * sr)
-    buf = bytearray(n * 2)
-    for i in range(n):
+    """Synthesize a calm, copyright-free evolving 4-chord warm pad + soft midnight rain texture."""
+    # shortcut: pure-stdlib synthesis (Dm9 -> Bbmaj7 -> Fmaj7 -> C6); pass --music for studio piano track.
+    chords = [
+        (73.42, 110.00, 146.83, 174.61, 220.00, 329.63),  # Dm9
+        (58.27, 116.54, 146.83, 174.61, 220.00, 293.66),  # Bbmaj7
+        (87.31, 130.81, 174.61, 220.00, 261.63, 329.63),  # Fmaj7
+        (65.41, 130.81, 164.81, 196.00, 220.00, 261.63),  # C6
+    ]
+    amps = (0.28, 0.20, 0.18, 0.14, 0.10, 0.06)
+    chord_sec = 9.0
+    cycle_sec = chord_sec * len(chords)
+    loop_sec = min(duration_sec, cycle_sec)
+    n_loop = int(math.ceil(loop_sec * sr))
+    rng_state = 123456789
+    rain_lp = 0.0
+    loop_samples = [0.0] * n_loop
+    for i in range(n_loop):
         t = i / sr
-        swell = 0.78 + 0.22 * math.sin(2.0 * math.pi * 0.08 * t)
+        pos = t / chord_sec
+        c_idx = int(pos) % len(chords)
+        n_idx = (c_idx + 1) % len(chords)
+        frac = pos - math.floor(pos)
+        # Smooth crossfade during the last 2.2s of each 9s chord
+        blend = max(0.0, (frac - 0.75) / 0.25)
+        blend = blend * blend * (3.0 - 2.0 * blend)
+        swell = 0.80 + 0.20 * math.sin(2.0 * math.pi * (t / chord_sec))
         val = 0.0
-        for idx, (f, amp) in enumerate(freqs):
-            detune = 1.0 + 0.0012 * math.sin(2.0 * math.pi * (0.05 + idx * 0.02) * t)
-            val += amp * math.sin(2.0 * math.pi * f * detune * t)
+        for k, a in enumerate(amps):
+            f1 = chords[c_idx][k]
+            f2 = chords[n_idx][k]
+            s1 = math.sin(2.0 * math.pi * f1 * t)
+            s2 = math.sin(2.0 * math.pi * f2 * t)
+            val += a * ((1.0 - blend) * s1 + blend * s2)
+        # Subtle low-passed midnight rain noise
+        rng_state = (1664525 * rng_state + 1013904223) & 0xFFFFFFFF
+        white = (rng_state / 2147483648.0) - 1.0
+        rain_lp = 0.96 * rain_lp + 0.04 * white
+        loop_samples[i] = val * swell * 0.34 + rain_lp * 0.06
+
+    n_total = int(math.ceil(duration_sec * sr))
+    fade_in = int(min(2.5, duration_sec * 0.15) * sr)
+    fade_out = int(min(3.5, duration_sec * 0.2) * sr)
+    buf = bytearray(n_total * 2)
+    for i in range(n_total):
         env = 1.0
         if i < fade_in:
             env = i / max(1, fade_in)
-        elif i > n - fade_out:
-            env = (n - i) / max(1, fade_out)
-        sample = max(-1.0, min(1.0, val * swell * env * 0.35))
-        struct.pack_into("<h", buf, i * 2, int(sample * 32767))
+        elif i > n_total - fade_out:
+            env = (n_total - i) / max(1, fade_out)
+        s = max(-1.0, min(1.0, loop_samples[i % n_loop] * env))
+        struct.pack_into("<h", buf, i * 2, int(s * 32767))
     with wave.open(str(out_wav), "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
@@ -378,7 +408,13 @@ def xfade_tree(clips: list[tuple[Path, float]], xfade_sec: float, work_dir: Path
     xfade_batch(cur, xfade_sec, out_mp4)
 
 
-def build_episode(episode_dir: Path, music_override: Path | None = None) -> Path:
+def fmt_chapter_time(sec: float) -> str:
+    total = max(0, int(sec))
+    m, s = divmod(total, 60)
+    return f"{m:02d}:{s:02d}"
+
+
+def build_episode(episode_dir: Path, music_override: Path | None = None, tts_only: bool = False) -> Path:
     load_dotenv(ROOT / ".env")
     api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     if not api_key:
@@ -401,13 +437,15 @@ def build_episode(episode_dir: Path, music_override: Path | None = None) -> Path
     video_clips: list[tuple[Path, float]] = []
     audio_segs: list[Path] = []
     all_cues: list[dict] = []
+    chapters: list[str] = []
+    seen_chapters: set[str] = set()
     timeline_offset = 0.0
     total_chars = 0
 
     for idx, sc in enumerate(scenes):
         sid = sc["id"]
         img = episode_dir / sc["image"]
-        if not img.is_file():
+        if not tts_only and not img.is_file():
             raise FileNotFoundError(f"Missing scene image: {img}")
 
         prev_txt = scenes[idx - 1]["text"] if idx > 0 else None
@@ -422,18 +460,15 @@ def build_episode(episode_dir: Path, music_override: Path | None = None) -> Path
         pad_after = tail_sec if idx == len(scenes) - 1 else gap_sec * 0.6
         audio_dur = round(pad_before + speech_dur + pad_after, 3)
 
+        ch_name = sc.get("chapter")
+        if ch_name and ch_name not in seen_chapters:
+            seen_chapters.add(ch_name)
+            chapters.append(f"{fmt_chapter_time(0.0 if idx == 0 else timeline_offset)} {ch_name}")
+
         seg_m4a = renders_dir / f"aud_{sid}.m4a"
         render_scene_audio(mp3, audio_dur, pad_before, seg_m4a)
         actual_audio_dur = ffprobe_duration(seg_m4a)
         audio_segs.append(seg_m4a)
-
-        is_first = idx == 0
-        is_last = idx == len(scenes) - 1
-        vid_dur = round(actual_audio_dur + (0.0 if is_last else XFADE_SEC), 3)
-        motion = sc.get("motion") or MOTIONS[idx % len(MOTIONS)]
-        seg_mp4 = renders_dir / f"vid_{sid}.mp4"
-        render_scene_video(img, vid_dur, motion, is_first, is_last, seg_mp4)
-        video_clips.append((seg_mp4, actual_audio_dur))
 
         words = alignment_to_words(meta.get("alignment") or {})
         cues = chunk_words(words)
@@ -444,8 +479,34 @@ def build_episode(episode_dir: Path, music_override: Path | None = None) -> Path
                 "end": timeline_offset + pad_before + c["end"],
             })
 
+        if not tts_only:
+            is_first = idx == 0
+            is_last = idx == len(scenes) - 1
+            vid_dur = round(actual_audio_dur + (0.0 if is_last else XFADE_SEC), 3)
+            motion = sc.get("motion") or MOTIONS[idx % len(MOTIONS)]
+            seg_mp4 = renders_dir / f"vid_{sid}.mp4"
+            render_scene_video(img, vid_dur, motion, is_first, is_last, seg_mp4)
+            video_clips.append((seg_mp4, actual_audio_dur))
+            print(f"Scene {sid}: speech={speech_dur:.2f}s seg={actual_audio_dur:.2f}s motion={motion} cues={len(cues)}")
+        else:
+            print(f"Scene {sid} (TTS): speech={speech_dur:.2f}s seg={actual_audio_dur:.2f}s cues={len(cues)}")
+
         timeline_offset += actual_audio_dur
-        print(f"Scene {sid}: speech={speech_dur:.2f}s seg={actual_audio_dur:.2f}s motion={motion} cues={len(cues)}")
+
+    if chapters:
+        chapters_path = renders_dir / "chapters.txt"
+        chapters_path.write_text("\n".join(chapters) + "\n", encoding="utf-8")
+        print("Chapters:\n" + "\n".join(chapters))
+
+    ass_path = renders_dir / "master.ass"
+    write_ass(all_cues, ass_path)
+
+    if tts_only:
+        print(
+            f"TTS cached: total={timeline_offset:.2f}s ({fmt_chapter_time(timeline_offset)}), "
+            f"chars={total_chars}, est_flash_credits={math.ceil(total_chars * 0.5)}"
+        )
+        return ass_path
 
     # Lossless audio concat (video-use Hard Rule 2) + smooth batched video xfade
     aud_concat = renders_dir / "audio_concat.txt"
@@ -475,9 +536,6 @@ def build_episode(episode_dir: Path, music_override: Path | None = None) -> Path
         bed_filter = f"[2:a]atrim=0:{total_dur:.3f},lowpass=f=320,volume={music_vol_db}dB[bed]"
 
     # Burn subtitles LAST (video-use Hard Rule 1) + normalize narration to -16 LUFS
-    ass_path = renders_dir / "master.ass"
-    write_ass(all_cues, ass_path)
-
     final_mp4 = renders_dir / f"{manifest['id']}_final.mp4"
     escaped_ass = str(ass_path.resolve()).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
     filter_complex = (
@@ -527,6 +585,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build Phase 1 narrated video from episode.json")
     parser.add_argument("episode_dir", nargs="?", help="Path to episode directory containing episode.json")
     parser.add_argument("--music", type=Path, help="Optional royalty-free ambient music track (.mp3/.wav)")
+    parser.add_argument("--tts-only", action="store_true", help="Synthesize & cache TTS + captions + chapters without rendering video")
     parser.add_argument("--self-test", action="store_true", help="Run alignment, caption, and xfade unit checks")
     args = parser.parse_args()
     if args.self_test:
@@ -534,7 +593,7 @@ def main() -> None:
         return
     if not args.episode_dir:
         parser.error("episode_dir is required unless --self-test is set")
-    build_episode(Path(args.episode_dir).resolve(), music_override=args.music)
+    build_episode(Path(args.episode_dir).resolve(), music_override=args.music, tts_only=args.tts_only)
 
 
 if __name__ == "__main__":

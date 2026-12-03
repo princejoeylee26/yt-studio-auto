@@ -1,0 +1,204 @@
+{
+  "id": "ep-001",
+  "title": "Why You Scroll Until 2 AM Even When You're Exhausted",
+  "voice_id": "MFZUKuGQUsGJPQjTS4wC",
+  "model_id": "eleven_flash_v2_5",
+  "lead_in_sec": 0.6,
+  "gap_sec": 0.65,
+  "tail_sec": 2.0,
+  "music_volume_db": -27.0,
+  "scenes": [
+    {
+      "id": "01",
+      "chapter": "Midnight Hook",
+      "image": "scenes/scene_01.png",
+      "motion": "zoom_in",
+      "visual_prompt": "Exhausted 30-something desk worker propped up in a dim bedroom at 1:14 AM, warm amber phone glow illuminating their tired face, faint moonlight at window, quiet shadows",
+      "text": "It is one-fourteen in the morning. Your eyes burn, your neck aches, and tomorrow's first meeting is less than seven hours away. Yet your thumb keeps sliding up the glass, hunting for one more video, one more post, one more tiny spark of relief."
+    },
+    {
+      "id": "02",
+      "chapter": "Midnight Hook",
+      "image": "scenes/scene_02.png",
+      "motion": "pan_right",
+      "visual_prompt": "Close-up of a quiet wooden desk with a closed laptop, cold ceramic mug, and an antique bedside clock showing 1:15 AM in soft warm sepia lamplight",
+      "text": "You probably call this a lack of discipline. You tell yourself you have weak willpower. But behavioral psychologists studying burned-out knowledge workers found something completely different. You are not scrolling because you love your phone. You are scrolling because your brain is staging a quiet rebellion, and until you understand the single signal it is chasing, forcing yourself to just go to bed will fail every single night. Stay with me, because by the end, a simple two-minute paper ritual will shut that loop off tonight."
+    },
+    {
+      "id": "03",
+      "chapter": "The Night Watchman's Parable",
+      "image": "scenes/scene_03.png",
+      "motion": "zoom_out",
+      "visual_prompt": "Quiet misty coastal harbor town at dusk, stone piers, warm glowing lantern windows along narrow timber houses, calm dark water",
+      "text": "Three hundred years ago, in a coastal trading town, there lived a young harbor clerk named Tomas. Every dawn before the fog lifted, Tomas sat behind a tall oak counter weighing cargo ledgers, answering impatient captains, and stamping manifests until his fingers were stained black with ink."
+    },
+    {
+      "id": "04",
+      "chapter": "The Night Watchman's Parable",
+      "image": "scenes/scene_04.png",
+      "motion": "pan_left",
+      "visual_prompt": "Young clerk Tomas bent over towering stacks of parchment ledgers behind an oak counter while merchants gesture impatiently beside brass scales",
+      "text": "Not a single minute of Tomas's daylight belonged to him. If a merchant shouted, Tomas answered. If a ship arrived late, Tomas stayed. Even during his midday meal, he chewed with one eye on the brass bell above the door, waiting for the next command."
+    },
+    {
+      "id": "05",
+      "chapter": "The Night Watchman's Parable",
+      "image": "scenes/scene_05.png",
+      "motion": "zoom_in",
+      "visual_prompt": "Tomas walking alone along a deserted stone wharf past midnight carrying a small flickering brass lantern, calm starry reflection on dark harbor water",
+      "text": "When the sun finally sank and the harbor went silent, Tomas walked home exhausted. His bones begged for sleep. Yet every night, instead of blowing out his candle, he sat on his wooden porch for two, sometimes three hours, carving pointless little grooves into scraps of driftwood until his eyes closed on their own."
+    },
+    {
+      "id": "06",
+      "chapter": "The Night Watchman's Parable",
+      "image": "scenes/scene_06.png",
+      "motion": "pan_right",
+      "visual_prompt": "Elderly grey-bearded watchmaker in a wool coat speaking gently to young Tomas sitting on a wooden porch beside a warm candle lantern",
+      "text": "One midnight, an old watchmaker who lived next door noticed the candle still burning. Tomas, he asked softly, you look half-dead on your feet. Why do you steal sleep from tomorrow? Tomas stared down at the wood shavings in his lap and gave an answer that still echoes inside every glowing bedroom tonight."
+    },
+    {
+      "id": "07",
+      "chapter": "The Night Watchman's Parable",
+      "image": "scenes/scene_07.png",
+      "motion": "zoom_out",
+      "visual_prompt": "Close-up of tired hands holding a rough carved piece of driftwood and wood shavings beside a softly glowing candle flame on dark wood",
+      "text": "Because if I go straight to sleep, Tomas whispered, tomorrow starts immediately. And tomorrow does not belong to me either."
+    },
+    {
+      "id": "08",
+      "chapter": "The Night Watchman's Parable",
+      "image": "scenes/scene_08.png",
+      "motion": "pan_left",
+      "visual_prompt": "Modern dim apartment bedroom, silhouette of a desk worker sitting on the edge of a bed holding a softly glowing phone while a work backpack rests near the door",
+      "text": "Pause and feel how closely that lands... You wake to an alarm you did not want, answer messages you did not invite, sit through status calls that could have been three sentences, and spend nine hours solving problems that belong to somebody else's roadmap. By ten o'clock at night, the notifications finally stop. For the first time all day, nobody wants anything from you. And suddenly, going to sleep feels like giving up the only two hours that are actually yours."
+    },
+    {
+      "id": "09",
+      "chapter": "Revenge Bedtime Procrastination",
+      "image": "scenes/scene_09.png",
+      "motion": "zoom_in",
+      "visual_prompt": "Vintage quiet study room with an open leather journal, antique brass compass, and glowing oil lamp casting crisp sepia shadows across wooden bookshelves",
+      "text": "In twenty-fourteen, Dutch researcher Floor Kroese and her colleagues gave this pattern a clinical name: bedtime procrastination. A few years later, overworked office workers in East Asia added one brutally honest word to the front of it. Revenge. Revenge bedtime procrastination."
+    },
+    {
+      "id": "10",
+      "chapter": "Revenge Bedtime Procrastination",
+      "image": "scenes/scene_10.png",
+      "motion": "pan_right",
+      "visual_prompt": "Symbolic illustration of antique brass balance scales on a wooden desk, one tray weighed down by heavy stone clocks, the other lifted by a tiny glowing moth",
+      "text": "Here is the twist most productivity advice completely misses. Sleep is not just a physical battery problem; it is an autonomy problem. When your daytime autonomy drops near zero, your nervous system treats sleep as a border crossing back into captivity. So your brain bargains with you: just twenty more minutes. Just one more episode. Just one more scroll."
+    },
+    {
+      "id": "11",
+      "chapter": "Revenge Bedtime Procrastination",
+      "image": "scenes/scene_11.png",
+      "motion": "zoom_out",
+      "visual_prompt": "Overhead sepia illustration of a softly glowing smartphone resting on rumpled bedsheets surrounded by faint swirling ink wisps",
+      "text": "And why does the phone win over a book, a walk, or a real hobby? Because by midnight, your prefrontal cortex, the executive brain region responsible for choosing, planning, and starting effortful things, is running on fumes. Reading a book takes activation energy. Scrolling takes zero. One twitch of your thumb gives you instant novelty and the illusion of total freedom. You are finally the one deciding what happens next."
+    },
+    {
+      "id": "12",
+      "chapter": "Revenge Bedtime Procrastination",
+      "image": "scenes/scene_12.png",
+      "motion": "pan_left",
+      "visual_prompt": "Tired desk worker at grey sunrise staring blankly at an open laptop with two coffee mugs beside them, pale morning window light",
+      "text": "Except there is a cruel catch. You wake up foggy, irritable, and slower at work, which means tasks drag longer, stress rises higher, and by ten o'clock the next night, you feel even more starved for freedom. Yet revenge bedtime procrastination is only half the trap. Even on calm days when you do feel free, your mind still refuses to power down at night. Why? Because of a strange discovery made inside a noisy Vienna cafe nearly a century ago."
+    },
+    {
+      "id": "13",
+      "chapter": "The Vienna Cafe & Unclosed Loops",
+      "image": "scenes/scene_13.png",
+      "motion": "zoom_in",
+      "visual_prompt": "Warm 1920s Vienna cafe interior, round marble tables, poised waiters weaving with silver coffee trays, soft chandelier glow",
+      "text": "In nineteen twenty-seven, a young Lithuanian psychologist named Bluma Zeigarnik sat in a crowded Vienna cafe with her professor, Kurt Lewin. While sipping coffee, they noticed something bizarre about the waiters."
+    },
+    {
+      "id": "14",
+      "chapter": "The Vienna Cafe & Unclosed Loops",
+      "image": "scenes/scene_14.png",
+      "motion": "pan_right",
+      "visual_prompt": "Close-up of a round 1920s Vienna marble cafe table with steaming dark porcelain espresso cups, a slice of strudel on a vintage plate, and antique coins resting beside a small empty silver bill tray under warm chandelier light",
+      "text": "The waiters never wrote anything down. They remembered every complicated order, which table wanted dark roast, who asked for strudel without cream, who owed three schillings, with uncanny precision. Yet the moment a customer paid the bill and walked out the door, Zeigarnik asked the waiter what that table had ordered. The waiter looked completely blank. He could not remember a single item."
+    },
+    {
+      "id": "15",
+      "chapter": "The Vienna Cafe & Unclosed Loops",
+      "image": "scenes/scene_15.png",
+      "motion": "zoom_out",
+      "visual_prompt": "Symbolic sepia illustration of vintage brass pocket watches suspended on thin strings, some snapped calmly shut, others propped open with exposed spinning gears",
+      "text": "Zeigarnik ran controlled lab studies and uncovered what we now call the Zeigarnik Effect: the human brain holds unfinished tasks in active, high-tension memory, and releases them only when it perceives closure. For an ancient human preparing before winter, keeping unfinished survival loops open was genius. For a modern knowledge worker with forty-two browser tabs, six half-finished projects, and an unread message from your manager, it is quiet psychological torture."
+    },
+    {
+      "id": "16",
+      "chapter": "The Vienna Cafe & Unclosed Loops",
+      "image": "scenes/scene_16.png",
+      "motion": "pan_left",
+      "visual_prompt": "Person lying awake staring up at a dark wooden bedroom ceiling while faint ghostly ink sketches of envelopes, gears, and clock hands drift in the shadows above",
+      "text": "Notice what happens the exact second you put your phone face-down in a dark room... The external noise vanishes, and every unclosed loop rushes to the front of the stage. Did I reply to that message? What if tomorrow's release breaks? Why am I still behind on my goals? Silence does not feel peaceful to an overloaded brain. Silence feels like standing alone in a dark room with every unpaid debt you owe."
+    },
+    {
+      "id": "17",
+      "chapter": "The Vienna Cafe & Unclosed Loops",
+      "image": "scenes/scene_17.png",
+      "motion": "zoom_in",
+      "visual_prompt": "Dimly lit hand reaching back toward a glowing smartphone on a wooden nightstand, warm amber light spilling across dark floorboards",
+      "text": "So your thumb reaches back for the glass. Not for pleasure, for anesthesia. Scrolling is loud enough to drown out the unclosed loops, yet shallow enough that it demands nothing from your exhausted mind. In a famous University of Virginia study led by Timothy Wilson, participants left alone with their thoughts for just fifteen minutes grew so uncomfortable that sixty-seven percent of men and twenty-five percent of women chose to give themselves painful electric shocks rather than sit in silence. That is how desperately an unclosed mind craves stimulation. So how do you convince your nervous system that the day is actually finished, without finishing every task on earth?"
+    },
+    {
+      "id": "18",
+      "chapter": "The Closure Loophole",
+      "image": "scenes/scene_18.png",
+      "motion": "pan_right",
+      "visual_prompt": "Inside the elderly watchmaker's warm workshop at twilight, disassembled heirloom clock springs and tiny brass gears arranged neatly on an oak workbench",
+      "text": "Let us return for a moment to Tomas and the old watchmaker. The next evening, the watchmaker invited Tomas inside his shop just before sunset. On the workbench sat a broken heirloom clock, half disassembled, springs coiled loose, tiny screws scattered across the oak surface."
+    },
+    {
+      "id": "19",
+      "chapter": "The Closure Loophole",
+      "image": "scenes/scene_19.png",
+      "motion": "zoom_out",
+      "visual_prompt": "Elderly watchmaker gently draping a clean linen cloth over disassembled clock pieces while a single blank parchment card rests beside a brass lamp",
+      "text": "You never finish a fine clock in one day, the old man said. If I tried to carry every missing gear into my bed, my hands would shake by morning. Slowly, he placed the loose screws into a single wooden tray, wrote one sentence on a slip of paper, Begin at the mainspring tomorrow, draped a linen cloth over the bench, and blew out the workshop lamp."
+    },
+    {
+      "id": "20",
+      "chapter": "The Closure Loophole",
+      "image": "scenes/scene_20.png",
+      "motion": "pan_left",
+      "visual_prompt": "Quiet wooden study desk with an open blank linen notebook, classic fountain pen, vintage closed pocket watch, and warm rising steam from a ceramic teacup",
+      "text": "Nearly ninety years after Zeigarnik's cafe observation, psychologists Masicampo and Baumeister tested this exact instinct in the lab. They discovered a remarkable loophole in the Zeigarnik Effect: your unconscious brain does not actually require you to finish a task to stop nagging you about it. It only requires a concrete, trusted plan for when and where the first step will happen next."
+    },
+    {
+      "id": "21",
+      "chapter": "The Closure Loophole",
+      "image": "scenes/scene_21.png",
+      "motion": "zoom_in",
+      "visual_prompt": "Contrast study on a wooden desk: tangled faint ink swirls on the left fading into calm clear space around a single crisp folded index card and brass pocket watch on the right",
+      "text": "Telling yourself in your head, I'll deal with that tomorrow, does not work. Your nervous system knows your memory is leaky, so it refuses to release the alarm. Writing it onto physical paper, outside your skull, outside your glowing screen, acts like the watchmaker's linen cloth. It proves to your brain that the task is safely held, so your working memory can finally stand down."
+    },
+    {
+      "id": "22",
+      "chapter": "The 2-Minute Paper Reset",
+      "image": "scenes/scene_22.png",
+      "motion": "pan_right",
+      "visual_prompt": "Close-up of calm hands writing with a fountain pen on a single small blank paper card under a warm dimmed bedside desk lamp",
+      "text": "So do not try to overhaul your life tonight. Do not download another sleep tracker or swear you will wake up at five in the morning. Try this two-minute experiment before you get into bed tonight. First, take one small scrap of paper, not a notes app, real paper, and write down the single first physical step you will take tomorrow morning. Not finish project. Just open the billing file and fix line forty."
+    },
+    {
+      "id": "23",
+      "chapter": "The 2-Minute Paper Reset",
+      "image": "scenes/scene_23.png",
+      "motion": "zoom_out",
+      "visual_prompt": "Smartphone resting face-down across the room on a quiet wooden bookshelf far from the bed, room softly lit by cool silver moonlight through curtains",
+      "text": "Second, place your phone on a charger across the room, far enough that reaching it means standing up, and give yourself fifteen guilt-free minutes before bed to do one quiet, low-screen thing that belongs completely to you. Make warm tea. Stretch on the floor. Read four pages of fiction. Look out the window. Give your rebellious brain real autonomy in warm lamp light, so it stops stealing fake freedom at two in the morning."
+    },
+    {
+      "id": "24",
+      "chapter": "The 2-Minute Paper Reset",
+      "image": "scenes/scene_24.png",
+      "motion": "pan_left",
+      "visual_prompt": "Serene midnight bedroom window overlooking quiet moonlit rooftops, a single folded paper note resting on a wooden nightstand beside a softly dimmed lamp",
+      "text": "Third, turn out the lamp and notice the silence. When an unfinished thought taps on your shoulder, remind yourself calmly: it is already on the paper. If you try this two-minute paper reset tonight, leave a short comment below with just two words, Paper closed, or tell me what time you usually catch yourself still scrolling. Tomorrow's mind is built in the quiet hours you protect tonight. Rest well."
+    }
+  ]
+}
